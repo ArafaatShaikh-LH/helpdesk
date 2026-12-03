@@ -120,7 +120,9 @@ new Function("require", "module", "exports", js)(
     await settle();
   };
   await settle();
-  assert.match(document.body.textContent, /Waiting here uses no AI tokens/);
+  assert.doesNotMatch(document.body.textContent, /Waiting here uses no AI tokens/);
+  assert.match(document.body.textContent, /Release genuine emails for normal processing/);
+  assert.match(document.body.textContent, /Discard junk without creating a ticket/);
   assert.match(document.body.textContent, /01\/12\/2026 08:30/);
   assert.equal(document.querySelectorAll("img").length, 0);
   assert.equal(calls.filter((c) => c.url.endsWith("decide")).length, 0);
