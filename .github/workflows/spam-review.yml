@@ -39,5 +39,9 @@ jobs:
         working-directory: frappe/ui
       - run: yarn install --check-files
         working-directory: helpdesk/desk
+      - name: Create bench config fixture
+        run: |
+          mkdir -p ../sites
+          printf '%s\n' '{"socketio_port":9000}' > ../sites/common_site_config.json
       - run: yarn build
         working-directory: helpdesk/desk
