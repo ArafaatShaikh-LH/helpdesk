@@ -25,6 +25,8 @@ export const useAuthStore = defineStore("auth", () => {
   const hasDeskAccess: ComputedRef<boolean> = computed(
     () => user__.value.has_desk_access
   );
+  const canReviewSpam = computed(() => !!user__.value.can_review_spam);
+  const spamReviewCount = computed(() => Number(user__.value.spam_review_count || 0));
   const isAdmin: ComputedRef<boolean> = computed(() => user__.value.is_admin);
   const isAgent: ComputedRef<boolean> = computed(() => user__.value.is_agent);
   const hasAgentRecord: ComputedRef<boolean> = computed(
@@ -85,6 +87,8 @@ export const useAuthStore = defineStore("auth", () => {
   }
 
   return {
+    canReviewSpam,
+    spamReviewCount,
     hasDeskAccess,
     init,
     isAdmin,
