@@ -138,6 +138,7 @@ import type { RouteLocationRaw } from "vue-router";
 import { useRoute, useRouter } from "vue-router";
 import LucideChartNoAxesCombined from "~icons/lucide/chart-no-axes-combined";
 import LucideBell from "~icons/lucide/bell";
+import LucideShieldQuestion from "~icons/lucide/shield-question";
 import LucideSearch from "~icons/lucide/search";
 import {
   agentPortalSidebarOptions,
@@ -212,10 +213,15 @@ const navItems = computed(() => {
       to: "ManagerOverview",
     });
   }
+  if (!isCustomerPortal.value && authStore.canReviewSpam) {
+    const index = options.findIndex((item) => item.to === "TicketsAgent");
+    options.splice(index + 1, 0, { label: __("Spam review"), icon: LucideShieldQuestion, to: "SpamReview" });
+  }
   return options
     .filter((item) => isCallingEnabled.value || item.label !== __("Call Logs"))
     .map((option, index) => ({
       label: option.label,
+      badge: option.to === "SpamReview" ? authStore.spamReviewCount : undefined,
       icon: option.icon,
       isActive: activeItem.value === option.to,
       onClick: () => selectItem(option.to, { name: option.to }),

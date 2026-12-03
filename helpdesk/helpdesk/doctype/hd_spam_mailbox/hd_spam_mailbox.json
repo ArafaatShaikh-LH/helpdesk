@@ -1,0 +1,49 @@
+{
+ "doctype": "DocType",
+ "name": "HD Spam Mailbox",
+ "module": "Helpdesk",
+ "engine": "InnoDB",
+ "autoname": "prompt",
+ "track_changes": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "field_order": [
+  "email_account",
+  "folder",
+  "uid_validity",
+  "next_uid"
+ ],
+ "fields": [
+  {
+   "fieldname": "email_account",
+   "label": "Email Account",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Email Account"
+  },
+  {
+   "fieldname": "folder",
+   "label": "Folder",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "uid_validity",
+   "label": "Uid Validity",
+   "fieldtype": "Data",
+   "read_only": 1
+  },
+  {
+   "fieldname": "next_uid",
+   "label": "Next Uid",
+   "fieldtype": "Data",
+   "read_only": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ]
+}

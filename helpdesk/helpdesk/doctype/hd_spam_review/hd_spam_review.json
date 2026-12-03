@@ -1,0 +1,126 @@
+{
+ "doctype": "DocType",
+ "name": "HD Spam Review",
+ "module": "Helpdesk",
+ "engine": "InnoDB",
+ "autoname": "prompt",
+ "track_changes": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "field_order": [
+  "email_account",
+  "subject",
+  "sender",
+  "message_id",
+  "email_date",
+  "imported_at",
+  "status",
+  "preview_text",
+  "raw_email",
+  "reviewed_by",
+  "reviewed_at",
+  "communication",
+  "source_digest"
+ ],
+ "fields": [
+  {
+   "fieldname": "email_account",
+   "label": "Email Account",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Email Account"
+  },
+  {
+   "fieldname": "subject",
+   "label": "Subject",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sender",
+   "label": "Sender",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "message_id",
+   "label": "Message Id",
+   "fieldtype": "Small Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email_date",
+   "label": "Email Date",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "imported_at",
+   "label": "Imported At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "status",
+   "label": "Status",
+   "fieldtype": "Select",
+   "read_only": 1,
+   "options": "Under review\nReleased\nDiscarded\nNeeds attention",
+   "default": "Under review"
+  },
+  {
+   "fieldname": "preview_text",
+   "label": "Preview Text",
+   "fieldtype": "Long Text",
+   "read_only": 1
+  },
+  {
+   "fieldname": "raw_email",
+   "label": "Raw Email",
+   "fieldtype": "Attach",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_by",
+   "label": "Reviewed By",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "User"
+  },
+  {
+   "fieldname": "reviewed_at",
+   "label": "Reviewed At",
+   "fieldtype": "Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "communication",
+   "label": "Communication",
+   "fieldtype": "Link",
+   "read_only": 1,
+   "options": "Communication"
+  },
+  {
+   "fieldname": "source_digest",
+   "fieldtype": "Data",
+   "label": "Source digest",
+   "read_only": 1,
+   "hidden": 1,
+   "search_index": 1
+  }
+ ],
+ "permissions": [
+  {
+   "role": "Spam Reviewer",
+   "read": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1
+  },
+  {
+   "role": "Agent Manager",
+   "read": 1
+  }
+ ]
+}

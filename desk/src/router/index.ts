@@ -40,6 +40,11 @@ const portalRoutes = [
   },
 
   {
+    path: "/spam-review",
+    name: "SpamReview",
+    component: () => import("@/pages/SpamReview.vue"),
+  },
+  {
     path: "/tickets",
     name: "TicketsAgent",
     component: () => import("@/pages/ticket/Tickets.vue"),

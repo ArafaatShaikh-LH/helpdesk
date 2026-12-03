@@ -1,0 +1,47 @@
+name: Spam review checks
+on:
+  pull_request:
+    branches: [lh-stable-1.31.0]
+permissions:
+  contents: read
+jobs:
+  boundaries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.11'
+      - run: python -m unittest discover -s tests -p test_spam_review.py -v
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/spam-ui --ignore-scripts vue@3.5.22 @vue/compiler-sfc@3.5.22 typescript@5.9.3 jsdom@26.1.0
+      - run: NODE_PATH=/tmp/spam-ui/node_modules node tests/check_spam_review.cjs
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          path: helpdesk
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: frappe/frappe
+          ref: version-16-hotfix
+          path: frappe
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - run: npm install --global yarn@1.22.22
+      - run: yarn install --frozen-lockfile
+        working-directory: frappe
+      - run: yarn install --check-files
+        working-directory: frappe/ui
+      - run: yarn install --check-files
+        working-directory: helpdesk/desk
+      - name: Create bench config fixture
+        run: |
+          mkdir -p ../sites
+          printf '%s\n' '{"socketio_port":9000}' > ../sites/common_site_config.json
+      - run: yarn build
+        working-directory: helpdesk/desk

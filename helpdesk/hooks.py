@@ -22,6 +22,9 @@ add_to_apps_screen = [
 get_site_info = "helpdesk.activation.get_site_info"
 
 after_install = "helpdesk.setup.install.after_install"
+before_install = "helpdesk.spam_review.setup_role"
+before_migrate = ["helpdesk.spam_review.setup_role"]
+
 after_migrate = [
     "helpdesk.search.build_index_in_background",
     "helpdesk.search.download_corpus",
@@ -34,6 +37,7 @@ sqlite_search = ["helpdesk.search_sqlite.HelpdeskSearch"]
 
 scheduler_events = {
     "all": [
+        "helpdesk.spam_review.poll",
         "helpdesk.search.build_index_if_not_exists",
         "helpdesk.search.download_corpus",
     ],

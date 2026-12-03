@@ -59,7 +59,13 @@ def get_user():
         frappe.db.get_single_value("HD Settings", "persona_captured")
     )
 
+    from helpdesk.spam_review import allowed as can_review_spam
+
+    spam_ready = can_review_spam(current_user) and frappe.db.exists("DocType", "HD Spam Review")
+
     return {
+        "can_review_spam": bool(spam_ready),
+        "spam_review_count": frappe.db.count("HD Spam Review", {"status": "Under review"}) if spam_ready else 0,
         "has_desk_access": has_desk_access,
         "is_admin": is_admin,
         "is_agent": is_agent,
