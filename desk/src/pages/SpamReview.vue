@@ -18,7 +18,6 @@
       <div
         class="my-5 rounded-lg border border-outline-gray-2 bg-surface-gray-1 p-4 text-sm"
       >
-        <strong>{{ __("Waiting here uses no AI tokens.") }}</strong>
         {{
           __(
             "Release genuine emails for normal processing. Discard junk without creating a ticket."
