@@ -35,9 +35,9 @@ jobs:
       - run: npm install --global yarn@1.22.22
       - run: yarn install --frozen-lockfile
         working-directory: frappe
-      - run: yarn install --frozen-lockfile
+      - run: yarn install --check-files
         working-directory: frappe/ui
-      - run: yarn install --frozen-lockfile
+      - run: yarn install --check-files
         working-directory: helpdesk/desk
       - run: yarn build
         working-directory: helpdesk/desk
